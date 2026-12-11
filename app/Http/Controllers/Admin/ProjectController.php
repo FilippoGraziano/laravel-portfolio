@@ -24,7 +24,7 @@ class ProjectController extends Controller
      */
     public function create()
     {
-        //
+        return view('admin.createProject');
     }
 
     /**
@@ -32,7 +32,17 @@ class ProjectController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $newProject = new Project;
+
+        $newProject->name = $request->name;
+        $newProject->client = $request->client;
+        $newProject->in_progress = $request->in_progress == 'on' ? true : false ;
+        $newProject->period = $request->period;
+        $newProject->summary = $request->summary;
+
+        $newProject->save();
+
+        return redirect()->route('projects.show', $newProject->id);
     }
 
     /**

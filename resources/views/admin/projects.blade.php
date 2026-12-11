@@ -16,4 +16,6 @@
 
     </ul>
 
+    <a href="{{ route('projects.create') }}">+</a>
+
 @endsection
