@@ -35,6 +35,7 @@ class ProjectController extends Controller
         $newProject = new Project;
 
         $newProject->name = $request->name;
+        $newProject->type = $request->type;
         $newProject->client = $request->client;
         $newProject->in_progress = $request->in_progress == 'on' ? true : false ;
         $newProject->period = $request->period;

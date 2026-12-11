@@ -33,6 +33,8 @@ class ProjectsTableSeeder extends Seeder
 
             $newProject->name = $faker->company();
 
+            $newProject->type = $faker->firstName();
+
             if (mt_rand(0,1) == 1) {
                 $newProject->client = $faker->name();
             }

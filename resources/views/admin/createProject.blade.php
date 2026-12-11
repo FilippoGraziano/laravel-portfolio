@@ -11,6 +11,15 @@
             <input type="text" name="name" required>
         </label>
 
+        <select name="type">
+            <option value="">Project Type</option>
+            <option value="Front end">Front end</option>
+            <option value="Back end">Back end</option>
+            <option value="Full stack">Full stack</option>
+            <option value="Web Design">Web design</option>
+            <option value="Graphic design">Graphic design</option>
+        </select>
+
         <label>
             Client name:
             <input type="text" name="client">
