@@ -59,17 +59,27 @@ class ProjectController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Project $project)
     {
-        //
+        return view('admin.updateProject', compact('project'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Project $project)
     {
-        //
+
+        $project->name = $request->name;
+        $project->type = $request->type;
+        $project->client = $request->client;
+        $project->in_progress = $request->in_progress == 'on' ? true : false;
+        $project->period = $request->period;
+        $project->summary = $request->summary;
+
+        $project->update();
+
+        return redirect()->route('projects.show', $project);
     }
 
     /**

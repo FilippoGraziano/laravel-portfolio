@@ -5,6 +5,8 @@
 @section('content')
     <span>{{$project->type}}</span>
 
+    <a href="{{ route('projects.edit', $project) }}">Modifica</a>
+
     <p>
         {{$project->summary}}
     </p>
