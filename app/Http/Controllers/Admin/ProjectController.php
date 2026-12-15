@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Project;
+use App\Models\Type;
 use Illuminate\Http\Request;
 
 class ProjectController extends Controller
@@ -24,7 +25,11 @@ class ProjectController extends Controller
      */
     public function create()
     {
-        return view('admin.createProject');
+
+        $types = Type::all();
+
+        return view('admin.createProject', compact('types'));
+
     }
 
     /**
@@ -35,7 +40,7 @@ class ProjectController extends Controller
         $newProject = new Project;
 
         $newProject->name = $request->name;
-        $newProject->type = $request->type;
+        $newProject->type_id = $request->type;
         $newProject->client = $request->client;
         $newProject->in_progress = $request->in_progress == 'on' ? true : false ;
         $newProject->period = $request->period;
@@ -61,7 +66,10 @@ class ProjectController extends Controller
      */
     public function edit(Project $project)
     {
-        return view('admin.updateProject', compact('project'));
+
+        $types = Type::all();
+
+        return view('admin.updateProject', compact('project', 'types'));
     }
 
     /**
@@ -71,7 +79,7 @@ class ProjectController extends Controller
     {
 
         $project->name = $request->name;
-        $project->type = $request->type;
+        $project->type_id = $request->type;
         $project->client = $request->client;
         $project->in_progress = $request->in_progress == 'on' ? true : false;
         $project->period = $request->period;

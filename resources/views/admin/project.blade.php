@@ -20,7 +20,7 @@
             <span class="position-absolute top-0 start-50 translate-middle badge rounded-pill text-bg-warning">In progress</span>
         @endif
 
-        <span class="d-block mb-3">Type: {{ $project->type }}</span>
+        <span class="d-block mb-3">Type: {{ $project->type->name }}</span>
 
         @if (!is_null($project->client))
             <span class="d-block mb-3">Client: {{ $project->client }}</span>

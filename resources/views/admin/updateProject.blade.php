@@ -29,12 +29,9 @@
         <div class="col-md-6">
             <label for="type-input" class="form-label">Project type</label>
             <select name="type" class="form-select" id="type-input" required>
-                <option selected value="{{ $project->type }}">{{ $project->type }}</option>
-                <option value="Front end">Front end</option>
-                <option value="Back end">Back end</option>
-                <option value="Full stack">Full stack</option>
-                <option value="Web Design">Web design</option>
-                <option value="Graphic design">Graphic design</option>
+                @foreach ($types as $type)
+                    <option value="{{ $type->id }}" {{ $type->id == $project->type_id ? 'selected' : '' }}>{{ $type->name }}</option>
+                @endforeach
             </select>
         </div>
 
