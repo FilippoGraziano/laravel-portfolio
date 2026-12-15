@@ -1,6 +1,6 @@
 @extends('layouts.myLayout')
 
-@section('title', $project->name)
+@section('title', 'My projects')
 
 @section('content')
 
@@ -10,6 +10,7 @@
         Projects
     </a>
 
+    <h2 class="mb-3">{{ $project->name }}</h2>
 
     <div class="position-relative border {{ $project->in_progress == 0 ? 'border-success' : 'border-warning-subtle' }} rounded p-3">
 
