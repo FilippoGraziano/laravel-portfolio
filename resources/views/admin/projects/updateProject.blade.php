@@ -2,6 +2,10 @@
 
 @section('title', 'Modify project: ' . $project->name)
 
+@section('links')
+    <a class="nav-link" href="{{ route('types.index') }}">Projects type</a>
+@endsection
+
 @section('content')
 
     <div class="d-flex justify-content-between">

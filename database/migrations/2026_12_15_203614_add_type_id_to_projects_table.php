@@ -15,7 +15,7 @@ return new class extends Migration
             
             $table->dropColumn('type');
 
-            $table->foreignId('type_id')->after('name')->constrained();
+            $table->foreignId('type_id')->after('name')->constrained()->cascadeOnDelete();
 
         });
     }

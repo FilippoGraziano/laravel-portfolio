@@ -17,7 +17,7 @@ class ProjectController extends Controller
 
         $projects = Project::all();
 
-        return view('admin.projects', compact('projects'));
+        return view('admin.projects.projects', compact('projects'));
     }
 
     /**
@@ -28,7 +28,7 @@ class ProjectController extends Controller
 
         $types = Type::all();
 
-        return view('admin.createProject', compact('types'));
+        return view('admin.projects.createProject', compact('types'));
 
     }
 
@@ -57,7 +57,7 @@ class ProjectController extends Controller
     public function show(Project $project)
     {
 
-        return view('admin.project', compact('project'));
+        return view('admin.projects.project', compact('project'));
         
     }
 
@@ -69,7 +69,7 @@ class ProjectController extends Controller
 
         $types = Type::all();
 
-        return view('admin.updateProject', compact('project', 'types'));
+        return view('admin.projects.updateProject', compact('project', 'types'));
     }
 
     /**
