@@ -53,7 +53,11 @@
 
                         @auth
                             <li class="nav-item">
-                                <a class="nav-link" href="{{ url('/projects') }}">{{ __('My projects') }}</a>
+                                <a class="nav-link" href="{{ route('projects.index') }}">My projects</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('types.index') }}">Projects type</a>
                             </li>
                         @endauth
 
