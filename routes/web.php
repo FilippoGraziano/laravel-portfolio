@@ -29,8 +29,8 @@ Route::middleware(['auth', 'verified'])
             ->name('dashboard');
     });
 
-Route::resource('projects', ProjectController::class);
-Route::resource('types', TypeController::class);
-Route::resource('technologies', TechnologiesController::class);
+Route::resource('projects', ProjectController::class)->middleware(['auth', 'verified']);
+Route::resource('types', TypeController::class)->middleware(['auth', 'verified']);
+Route::resource('technologies', TechnologiesController::class)->middleware(['auth', 'verified']);
 
 require __DIR__ . '/auth.php';
