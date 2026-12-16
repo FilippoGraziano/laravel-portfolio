@@ -34,7 +34,8 @@
             <label for="type-input" class="form-label">Project type</label>
             <select name="type" class="form-select" id="type-input" required>
                 @foreach ($types as $type)
-                    <option value="{{ $type->id }}" {{ $type->id == $project->type_id ? 'selected' : '' }}>{{ $type->name }}</option>
+                    <option value="{{ $type->id }}" {{ $type->id == $project->type_id ? 'selected' : '' }}>
+                        {{ $type->name }}</option>
                 @endforeach
             </select>
         </div>
@@ -47,6 +48,20 @@
         <div class="col-md-6">
             <label for="summary-input" class="form-label">Project summary</label>
             <textarea class="form-control" id="summary-input" name="summary" required>{{ $project->summary }}</textarea>
+        </div>
+
+        <div class="form-control d-flex flex-wrap gap-2">
+
+            @foreach ($technologies as $technology)
+                <input role="button" class="form-check-input" type="checkbox" name="technologies[]"
+                    value="{{ $technology->id }}"
+                    id="technology-{{ $technology->id }}" {{ $project->technologies->contains($technology->id) ? 'checked' : '' }}
+                >
+                <label role="button" class="form-check-label"
+                    for="technology-{{ $technology->id }}"
+                >{{ $technology->name }}</label>
+            @endforeach
+
         </div>
 
         <div class="col-md-12">
