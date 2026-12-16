@@ -16,6 +16,7 @@ return new class extends Migration
             $table->id();
 
             $table->string('name');
+            $table->string('type');
             $table->string('client')->nullable(true);
             $table->boolean('in_progress');
             $table->string('period')->nullable(true);
