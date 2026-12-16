@@ -3,9 +3,11 @@
 namespace Database\Seeders;
 
 use App\Models\Project;
+use App\Models\Technology;
 use Faker\Generator as Faker;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Arr;
 
 class ProjectsTableSeeder extends Seeder
 {
@@ -14,7 +16,7 @@ class ProjectsTableSeeder extends Seeder
      */
     public function run(Faker $faker): void
     {
-        
+
         for ($i = 0; $i < 3; $i++) {
 
             $periods = [
@@ -35,7 +37,7 @@ class ProjectsTableSeeder extends Seeder
 
             $newProject->type_id = rand(1, 5);
 
-            if (mt_rand(0,1) == 1) {
+            if (mt_rand(0, 1) == 1) {
                 $newProject->client = $faker->name();
             }
 
@@ -43,12 +45,25 @@ class ProjectsTableSeeder extends Seeder
             if (!$newProject->in_progress) {
                 $newProject->period = $faker->randomElement($periods);
             }
-            
+
             $newProject->summary = $faker->paragraph();
 
             $newProject->save();
 
-        }
+            // add random technologies on projects
+            $randomIteration = rand(1, 5);
+            $technologies = Technology::all();
+            for ($j = 0; $j < $randomIteration; $j++) {
 
+                $technology = $technologies->get(rand(1, count($technologies) - 1));
+
+                if (!$newProject->technologies->contains($technology)) {
+
+                    $newProject->technologies()->attach($technology->id);
+
+                } else continue;
+
+            }
+        }
     }
 }
