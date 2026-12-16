@@ -3,7 +3,7 @@
 @section('title', 'Modify type: ' . $type->name)
 
 @section('links')
-    <a class="nav-link" href="{{ route('projects.index') }}">My projects</a>
+    @include('admin.types.partials.links')
 @endsection
 
 @section('content')

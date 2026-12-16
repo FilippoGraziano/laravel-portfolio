@@ -3,7 +3,7 @@
 @section('title', 'My projects')
 
 @section('links')
-    <a class="nav-link" href="{{ route('types.index') }}">Projects type</a>
+    @include('admin.projects.partials.links')
 @endsection
 
 @section('content')
@@ -31,11 +31,7 @@
                 Technologies:
                 @foreach ($project->technologies as $technology)
 
-                    @if ($loop->last)
-                        {{ $technology->name }}
-                    @else
-                        {{ $technology->name . ', ' }}
-                    @endif
+                    <span class="badge rounded-pill" style="background-color: {{ $technology->color }}">{{ $technology->name }}</span>
 
                 @endforeach
             </span>

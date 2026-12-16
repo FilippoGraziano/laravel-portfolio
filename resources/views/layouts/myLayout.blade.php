@@ -21,10 +21,10 @@
                 @yield('title')
             </h1>
 
-            <nav class="d-flex">
+            <nav class="d-flex gap-3">
                 @yield('links')
 
-                <a class="nav-link mx-3" href="{{ url('/') }}">Home</a>
+                <a class="nav-link" href="{{ url('/') }}">Home</a>
             </nav>
         </div>
 
