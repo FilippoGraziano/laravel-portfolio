@@ -41,6 +41,15 @@
             <textarea class="form-control" id="summary-input" name="summary" required></textarea>
         </div>
 
+        <div class="form-control d-flex flex-wrap gap-2">
+
+            @foreach ($technologies as $technology)
+                <input role="button" class="form-check-input" type="checkbox" name="technologies[]" value="{{ $technology->id }}" id="technology-{{ $technology->id }}">
+                <label role="button" class="form-check-label" for="technology-{{ $technology->id }}">{{ $technology->name }}</label>
+            @endforeach
+
+        </div>
+
         <div class="col-md-12">
             <label for="period-input" class="form-label">How much time did you spend on this project?</label>
             <input class="form-control" id="period-input" type="text" name="period" required>

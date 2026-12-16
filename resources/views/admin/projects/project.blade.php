@@ -26,6 +26,21 @@
 
         <span class="d-block mb-3">Type: {{ $project->type->name }}</span>
 
+        @if (count($project->technologies) != 0)
+            <span class="d-block mb-3">
+                Technologies:
+                @foreach ($project->technologies as $technology)
+
+                    @if ($loop->last)
+                        {{ $technology->name }}
+                    @else
+                        {{ $technology->name . ', ' }}
+                    @endif
+
+                @endforeach
+            </span>
+        @endif
+
         @if (!is_null($project->client))
             <span class="d-block mb-3">Client: {{ $project->client }}</span>
         @endif
