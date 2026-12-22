@@ -34,7 +34,6 @@ class ProjectsTableSeeder extends Seeder
             $newProject = new Project();
 
             $newProject->name = $faker->company();
-
             $newProject->type_id = rand(1, 5);
 
             if (mt_rand(0, 1) == 1) {
@@ -42,10 +41,7 @@ class ProjectsTableSeeder extends Seeder
             }
 
             $newProject->in_progress = $faker->boolean();
-            if (!$newProject->in_progress) {
-                $newProject->period = $faker->randomElement($periods);
-            }
-
+            $newProject->period = $faker->randomElement($periods);
             $newProject->summary = $faker->paragraph();
 
             $newProject->save();
@@ -53,16 +49,17 @@ class ProjectsTableSeeder extends Seeder
             // add random technologies on projects
             $randomIteration = rand(1, 5);
             $technologies = Technology::all();
+            $technologiesAttached = [];
             for ($j = 0; $j < $randomIteration; $j++) {
 
-                $technology = $technologies->get(rand(1, count($technologies) - 1));
+                $technology = $technologies->random();
 
-                if (!$newProject->technologies->contains($technology)) {
+                if (!in_array($technology->id, $technologiesAttached)) {
 
                     $newProject->technologies()->attach($technology->id);
+                    $technologiesAttached[] =  $technology->id;
 
                 } else continue;
-
             }
         }
     }
