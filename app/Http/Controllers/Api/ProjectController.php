@@ -10,8 +10,21 @@ class ProjectController extends Controller
 {
     public function index() {
 
-        Project::all();
+        $projects = Project::with('type')->get();
 
-        return 'Questa è la index dei progetti';
+        return response()->json([
+            'success' => true,
+            'data' => $projects
+        ]);
+    }
+
+    public function show(Project $project) {
+
+        $project->load('type', 'technologies');
+
+        return response()->json([
+            'success' => true,
+            'data' => $project
+        ]);
     }
 }
